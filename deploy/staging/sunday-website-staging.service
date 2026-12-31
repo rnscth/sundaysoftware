@@ -1,0 +1,25 @@
+[Unit]
+Description=Sunday Software Solutions website staging preview (loopback 127.0.0.1:8794)
+Documentation=https://github.com/rnscth/sundaysoftware
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=rnscth
+Group=rnscth
+WorkingDirectory=/home/rnscth/web
+Environment=NODE_ENV=production
+EnvironmentFile=-/home/rnscth/web/.env.local
+ExecStart=/usr/local/bin/node /home/rnscth/web/node_modules/next/dist/bin/next start --hostname localhost --port 8794
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=15
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=false
+ReadWritePaths=/home/rnscth/web/.next
+MemoryMax=768M
+
+[Install]
+WantedBy=multi-user.target

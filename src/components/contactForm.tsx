@@ -25,6 +25,7 @@ const initialFormData: FormData = {
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const REQUIRED_FIELDS: FieldName[] = ['name', 'email', 'interest', 'message'];
+const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH ?? '').trim().replace(/\/+$/, '');
 
 export default function ContactForm() {
   const t = useTranslations('Contact');
@@ -122,7 +123,7 @@ export default function ContactForm() {
     abortControllerRef.current = controller;
     const timeoutId = setTimeout(() => controller.abort(), 15000);
     try {
-      const res = await fetch('/api/send_email', {
+      const res = await fetch(`${BASE_PATH}/api/send_email`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
