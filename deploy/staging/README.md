@@ -29,7 +29,7 @@ npm ci --no-audit --fund=false
 # NEXT_PUBLIC_BASE_PATH=/web
 # NEXT_PUBLIC_SITE_URL=https://test.sunday-software.com/web
 # CONTACT_PHONE=+01 555 666 7777
-# SMTP_USER=staging-placeholder@example.invalid
+# SMTP_USER=staging-placeholder@example.com
 # SMTP_PASS=staging-placeholder-password
 npx tsc --noEmit
 npm run build
